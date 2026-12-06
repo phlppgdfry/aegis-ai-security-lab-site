@@ -1,0 +1,25 @@
+# AEGIS public research site
+
+Public GitHub Pages portfolio and fixed synthetic demonstration for AEGIS AI Security Lab. The separate lab repository remains private. No lab databases, raw reports, credentials, source snapshots or advisory archives are included here.
+
+The demo displays three authored examples; it does not execute Python, scan input, call models or contact an API. Historical aggregate research results are labelled with scope and limitations. Full private evidence is not represented as a public reproducibility package.
+
+## Run and verify
+
+```bash
+python3 -m http.server 8044 --bind 127.0.0.1 --directory site
+```
+
+In another terminal, `npm ci --ignore-scripts`, `npx playwright install chromium`, then `npm test`. `python3 scripts/check_site.py` checks local links, the publication file inventory and the no-provider/no-API boundary. Browser tests cover fixed example selection, keyboard use, responsive layouts, navigation, console errors and presentation controls. Screenshots/videos used to create the public assets contain only this site's authored public content.
+
+`site/` is the only directory uploaded to Pages. Deployment uses exact action commits, read-only checkout credentials and a separate deployment job with `pages: write` / `id-token: write`. No backend or account system is deployed. GitHub's hosting privacy policy applies; no analytics or third-party assets are added.
+
+## Content
+
+- `index.html`: interactive synthetic examples with explicit fixed detector labels.
+- `onderzoek.html`: curated historical AEGIS-001 summary, including partial coverage and false positives.
+- `presentatie.html` and `aegis-presentatie.pdf`: six rendered slides.
+- `rondleiding.html`, captioned `aegis-demo.mp4` and WebVTT: actual silent browser recording with transcript.
+- `over.html`: scope, privacy, accessibility limits and contact expectations.
+
+No human review, production readiness, CVE credit, certification or academic endorsement is claimed. This public site is not the authenticated local lab dashboard. The source is licensed under Apache-2.0.

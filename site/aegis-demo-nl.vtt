@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00.000 --> 00:07.000
+AEGIS: van scanresultaat naar controleerbaar bewijs.
+Dit is een opgenomen synthetische demonstratie.
+
+00:07.000 --> 00:13.500
+Shadowing: een lokale functie overschrijft de import.
+De kandidaat is hier een foutpositief.
+
+00:13.500 --> 00:20.000
+Shellopdracht: beide vaste detectoruitkomsten markeren een kandidaat.
+Een match is nog geen bewezen kwetsbaarheid.
+
+00:20.000 --> 00:26.500
+Een argumentlijst met shell=False matcht deze regel niet.
+Dat bewijst geen algemene veiligheid.
+
+00:26.500 --> 00:33.500
+Historisch onderzoek: de gedeeltelijke scan is bewaard.
+De herhaalmeting corrigeert de dekking: 28/44 wordt 44/44.
+
+00:33.500 --> 00:40.000
+Veertien observaties horen bij negen bronlocaties in fixtures.
+Er is geen productiekwetsbaarheid bevestigd.
+
+00:40.000 --> 00:46.000
+De zes slides geven de methode en beperkingen weer.
+Menselijke review is niet uitgevoerd.
+
+00:46.000 --> 00:58.000
+Een vaste bron, een begrensde analyse en expliciete beoordeling.
+Probeer de voorbeelden zelf op de publieke AEGIS-site.
