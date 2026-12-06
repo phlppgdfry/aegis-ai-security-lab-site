@@ -5,3 +5,5 @@ document.querySelector('#previous').addEventListener('click',()=>show(current-1)
 document.querySelector('#next').addEventListener('click',()=>show(current+1));
 document.addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}if(event.key==='Home'){event.preventDefault();show(0);}if(event.key==='End'){event.preventDefault();show(slides.length-1);}});
 document.querySelector('#previous').disabled=true;
+
+document.querySelector('#next').disabled=slides.length<=1;

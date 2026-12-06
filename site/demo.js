@@ -17,3 +17,5 @@ function showCase(key){
 }
 document.querySelectorAll('button[data-case]').forEach(button=>button.addEventListener('click',()=>showCase(button.dataset.case)));
 document.querySelector('#next-case').addEventListener('click',()=>showCase(order[(order.indexOf(selected)+1)%order.length]));
+
+document.querySelectorAll('button[data-case], #next-case').forEach(button=>button.disabled=false);

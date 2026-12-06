@@ -35,3 +35,16 @@ test('research, presentation, PDF and recorded tour are available',async({page})
  await expect(page.locator('track')).toHaveAttribute('srclang','nl');await expect(page.getByRole('heading',{name:'De rondleiding in tekst'})).toBeVisible();
  await page.goto('./over.html');await expect(page.getByRole('main')).toContainText('De labrepository blijft privé');expect(errors).toEqual([]);
 });
+
+test('presentation waits for its deferred controls before accepting clicks',async({page})=>{
+ let release;const gate=new Promise(resolve=>{release=resolve;});
+ await page.route('**/slides.js',async route=>{await gate;await route.continue();});
+ try{
+  await page.goto('./presentatie.html',{waitUntil:'commit'});
+  await expect(page.locator('.slide')).toHaveCount(6);
+  await expect(page.getByRole('button',{name:'Volgende →',exact:true})).toBeDisabled();
+ }finally{release();}
+ await expect(page.getByRole('button',{name:'Volgende →',exact:true})).toBeEnabled();
+ await page.getByRole('button',{name:'Volgende →',exact:true}).click();
+ await expect(page.getByRole('status')).toHaveText('Slide 2 van 6');
+});
