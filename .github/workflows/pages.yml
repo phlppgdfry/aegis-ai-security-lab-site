@@ -24,8 +24,8 @@ jobs:
           node-version: '24'
       - run: python3 scripts/check_site.py
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: AEGIS_BROWSER_MATRIX=1 npm test
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

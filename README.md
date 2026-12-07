@@ -10,14 +10,14 @@ The demo displays three authored examples; it does not execute Python, scan inpu
 python3 -m http.server 8044 --bind 127.0.0.1 --directory site
 ```
 
-In another terminal, `npm ci --ignore-scripts`, `npx playwright install chromium`, then `npm test`. `python3 scripts/check_site.py` checks local links, the publication file inventory and the no-provider/no-API boundary. Browser tests cover fixed example selection, keyboard use, responsive layouts, navigation, console errors and presentation controls. Screenshots/videos used to create the public assets contain only this site's authored public content.
+In another terminal, `npm ci --ignore-scripts`, `npx playwright install chromium`, then `npm test`. For the complete engine matrix, install Firefox/WebKit with Playwright and run `AEGIS_BROWSER_MATRIX=1 npm test`. `python3 scripts/check_site.py` checks local links, the publication file inventory and the no-provider/no-API boundary. Browser tests cover fixed example selection, keyboard use, responsive layouts, 320px reflow, forced-colors/reduced-motion emulation, navigation, console errors and presentation controls. Safari/WebKit uses Option+Tab when its default link-tab policy requires it. WebKit screenshot-helper inline styles are rejected by the strict CSP; application console health is asserted before artifact capture, without weakening CSP. Screenshots/videos used to create the public assets contain only this site's authored public content.
 
 `site/` is the only directory uploaded to Pages. Deployment uses exact action commits, read-only checkout credentials and a separate deployment job with `pages: write` / `id-token: write`. No backend or account system is deployed. GitHub's hosting privacy policy applies; no analytics or third-party assets are added.
 
 ## Content
 
 - `index.html`: interactive synthetic examples with explicit fixed detector labels.
-- `onderzoek.html`: curated historical AEGIS-001 summary, including partial coverage and false positives.
+- `onderzoek.html`: curated historical AEGIS-001/002 and ML-001 summaries, including partial coverage and false positives.
 - `presentatie.html` and `aegis-presentatie.pdf`: six rendered slides.
 - `rondleiding.html`, captioned `aegis-demo.mp4` and WebVTT: actual silent browser recording with transcript.
 - `over.html`: scope, privacy, accessibility limits and contact expectations.
