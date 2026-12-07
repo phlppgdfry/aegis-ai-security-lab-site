@@ -14,6 +14,8 @@ In another terminal, `npm ci --ignore-scripts`, `npx playwright install chromium
 
 `site/` is the only directory uploaded to Pages. Deployment uses exact action commits, read-only checkout credentials and a separate deployment job with `pages: write` / `id-token: write`. No backend or account system is deployed. GitHub's hosting privacy policy applies; no analytics or third-party assets are added.
 
+Pinned axe-core 4.14.1 development tooling audits supported WCAG A/AA tagged rules through 2.2 on all six HTML pages, without rule exclusions or weakening CSP. The brand link uses its visible text as its accessible name. Tests report both violations and incomplete/needs-review items; zero automatic violations does not establish conformance. The video fallback download link may need contextual human review. Audit code is not part of the 13 deployed site assets; real screenreader/browser-menu-zoom and disabled-user sessions remain unperformed.
+
 ## Content
 
 - `index.html`: interactive synthetic examples with explicit fixed detector labels.
